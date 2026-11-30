@@ -35,12 +35,4 @@ Dans Supabase → *Authentication* → *URL Configuration* :
 3. *Authorized redirect URIs* : `https://trjkwdshkpfuircuiqqe.supabase.co/auth/v1/callback`
 4. Copier le **Client ID** et le **Client secret** dans Supabase → *Authentication* → *Sign In / Providers* → **Google** → Enable.
 
-### Apple (nécessite un compte Apple Developer, 99 $/an)
-1. [developer.apple.com](https://developer.apple.com/account/resources/identifiers/list) → *Identifiers* → créer un **App ID** avec « Sign in with Apple ».
-2. Créer un **Services ID** (ce sera le Client ID), activer « Sign in with Apple », domaine `trjkwdshkpfuircuiqqe.supabase.co`,
-   Return URL `https://trjkwdshkpfuircuiqqe.supabase.co/auth/v1/callback`.
-3. *Keys* → créer une clé avec « Sign in with Apple », télécharger le `.p8`.
-4. Supabase → *Sign In / Providers* → **Apple** : renseigner le Services ID, le Team ID, le Key ID et le contenu du `.p8`
-   (Supabase génère le secret). Le secret expire tous les 6 mois et doit être régénéré.
-
-Sans compte Apple Developer, les utilisateurs iPhone se connectent simplement par email ou Google.
+Les utilisateurs iPhone se connectent par email ou Google (pas de connexion Apple, qui demande un compte Apple Developer payant).

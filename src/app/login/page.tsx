@@ -45,7 +45,7 @@ export default function LoginPage() {
     setLoading(false);
   }
 
-  async function oauth(provider: "google" | "apple") {
+  async function oauth(provider: "google") {
     setError(null);
     const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: callback() } });
     if (error) setError(traduire(error.message));
@@ -101,9 +101,6 @@ export default function LoginPage() {
       <div className="flex flex-col gap-3">
         <button type="button" onClick={() => oauth("google")} className="btn-outline">
           <GoogleIcon /> Continuer avec Google
-        </button>
-        <button type="button" onClick={() => oauth("apple")} className="btn-outline">
-          <span className="text-lg leading-none"></span> Continuer avec Apple
         </button>
       </div>
     </main>
