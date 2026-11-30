@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Famille
 
-## Getting Started
+Application familiale mobile-first (PWA installable sur iPhone et Android) :
+présence aux repas, puis planning et liste de courses.
 
-First, run the development server:
+- **Next.js 16** (App Router) hébergé sur **Vercel**
+- **Supabase** : base Postgres, authentification, temps réel
+- Multi-famille : chaque compte crée ou rejoint une ou plusieurs familles, avec des rôles `admin` / `membre`
+  et une isolation des données par Row Level Security (voir [`supabase/`](supabase/README.md))
+
+## Lancer en local
 
 ```bash
+cp .env.example .env.local   # URL + clé publishable Supabase
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installer l'app sur un téléphone
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
+- **Android (Chrome)** : menu ⋮ → « Installer l'application ».
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration de l'authentification (à faire une fois)
 
-## Learn More
+Dans Supabase → *Authentication* → *URL Configuration* :
+- **Site URL** : l'URL de production Vercel (ex. `https://family-app-xxx.vercel.app`)
+- **Redirect URLs** : `https://family-app-*.vercel.app/**` et `http://localhost:3000/**`
 
-To learn more about Next.js, take a look at the following resources:
+### Google
+1. [Google Cloud Console](https://console.cloud.google.com/) → créer un projet → *APIs & Services* → *OAuth consent screen* (type External, nom de l'app, ton email).
+2. *Credentials* → *Create credentials* → *OAuth client ID* → type **Web application**.
+3. *Authorized redirect URIs* : `https://trjkwdshkpfuircuiqqe.supabase.co/auth/v1/callback`
+4. Copier le **Client ID** et le **Client secret** dans Supabase → *Authentication* → *Sign In / Providers* → **Google** → Enable.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Apple (nécessite un compte Apple Developer, 99 $/an)
+1. [developer.apple.com](https://developer.apple.com/account/resources/identifiers/list) → *Identifiers* → créer un **App ID** avec « Sign in with Apple ».
+2. Créer un **Services ID** (ce sera le Client ID), activer « Sign in with Apple », domaine `trjkwdshkpfuircuiqqe.supabase.co`,
+   Return URL `https://trjkwdshkpfuircuiqqe.supabase.co/auth/v1/callback`.
+3. *Keys* → créer une clé avec « Sign in with Apple », télécharger le `.p8`.
+4. Supabase → *Sign In / Providers* → **Apple** : renseigner le Services ID, le Team ID, le Key ID et le contenu du `.p8`
+   (Supabase génère le secret). Le secret expire tous les 6 mois et doit être régénéré.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sans compte Apple Developer, les utilisateurs iPhone se connectent simplement par email ou Google.
