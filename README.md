@@ -3,6 +3,8 @@
 Application familiale mobile-first (PWA installable sur iPhone et Android) :
 présence aux repas, puis planning et liste de courses.
 
+**En ligne : https://family-app-mu-livid.vercel.app**
+
 - **Next.js 16** (App Router) hébergé sur **Vercel**
 - **Supabase** : base Postgres, authentification, temps réel
 - Multi-famille : chaque compte crée ou rejoint une ou plusieurs familles, avec des rôles `admin` / `membre`
@@ -24,8 +26,8 @@ npm run dev
 ## Configuration de l'authentification (à faire une fois)
 
 Dans Supabase → *Authentication* → *URL Configuration* :
-- **Site URL** : l'URL de production Vercel (ex. `https://family-app-xxx.vercel.app`)
-- **Redirect URLs** : `https://family-app-*.vercel.app/**` et `http://localhost:3000/**`
+- **Site URL** : `https://family-app-mu-livid.vercel.app`
+- **Redirect URLs** : `https://family-app-mu-livid.vercel.app/**`, `https://*-silverhawks1010s-projects.vercel.app/**` et `http://localhost:3000/**`
 
 ### Google
 1. [Google Cloud Console](https://console.cloud.google.com/) → créer un projet → *APIs & Services* → *OAuth consent screen* (type External, nom de l'app, ton email).
