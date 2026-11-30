@@ -11,18 +11,24 @@ function done() {
   revalidatePath("/", "layout");
 }
 
-export async function createInvite(formData: FormData) {
+export type AddMemberState = { error?: string; ok?: string } | undefined;
+
+export async function addMember(_: AddMemberState, formData: FormData): Promise<AddMemberState> {
   const ctx = await getFamilyContext();
+  const email = String(formData.get("email") ?? "").trim();
+  if (!email) return { error: "Entre l'email du compte à ajouter." };
   const role = formData.get("role") === "admin" ? "admin" : "member";
   const supabase = await createClient();
-  await supabase.from("family_invites").insert({ family_id: ctx.family.id, role });
+  const { error } = await supabase.rpc("add_family_member", { fid: ctx.family.id, member_email: email, member_role: role });
+  if (error) {
+    return {
+      error: error.message.includes("Aucun compte")
+        ? "Aucun compte avec cet email. La personne doit d'abord s'inscrire sur l'app."
+        : error.message,
+    };
+  }
   done();
-}
-
-export async function deleteInvite(formData: FormData) {
-  const supabase = await createClient();
-  await supabase.from("family_invites").delete().eq("id", String(formData.get("id")));
-  done();
+  return { ok: "Membre ajouté !" };
 }
 
 export async function setRole(formData: FormData) {

@@ -22,16 +22,6 @@ export async function createFamily(_: ActionState, formData: FormData): Promise<
   redirect("/repas");
 }
 
-export async function joinFamily(_: ActionState, formData: FormData): Promise<ActionState> {
-  const code = String(formData.get("code") ?? "").trim();
-  if (!code) return { error: "Entre le code d'invitation." };
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("join_family", { invite_code: code });
-  if (error) return { error: error.message.includes("invalide") ? "Code invalide ou expiré." : error.message };
-  await setActiveFamily(data);
-  redirect("/repas");
-}
-
 export async function switchFamily(formData: FormData) {
   await setActiveFamily(String(formData.get("familyId")));
   revalidatePath("/", "layout");
